@@ -41,7 +41,7 @@ while true do
     -- send data 
     rednet.send(ID_master, data, proto)
     -- repeat
-    print("sent:", data)
+    print("sent: " .. textutils.serialize(data, { compact = true }))
 end
 
 return 1
