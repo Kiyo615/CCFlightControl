@@ -35,5 +35,5 @@ while true do
     -- display it to monitor 
     monitor.clear()
     monitor.setCursorPos(1,1)
-    monitor.write(("pos: %.0f %.0f %.0f  ang: %.1f %.1f"):format(posx, posy, posz, angx, angy))
+    monitor.write(("pos: %.0f %.0f %.0f\nang: %.1f %.1f"):format(posx, posy, posz, angx, angy))
 end
