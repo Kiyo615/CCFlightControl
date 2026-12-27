@@ -6,19 +6,20 @@ local data
 local function init()
     -- open the modem
     peripheral.find("modem", rednet.open)
-    if rednet.isOpen() ~= true then
-        return 1
-    end
-    -- identify master
-    ID_master = rednet.lookup(proto)
-    if ID_master == nil then
-        return 1
+    if not rednet.isOpen() then
+        error("No modem found", 0)
     end
     -- find gimbal sensor
     gimbal = peripheral.find("gimbal_sensor")
-    if gimbal == nil then 
-        return 1
+    if not gimbal then 
+        error("No gimbal_sensor found", 0)
     end
+    -- identify master
+    ID_master = rednet.lookup(proto)
+    if not ID_master then
+        error("Master computer ID not found", 0)
+    end
+    
     return 0 
 end
 
