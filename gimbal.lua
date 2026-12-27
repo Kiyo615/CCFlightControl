@@ -15,7 +15,7 @@ local function init()
         return 1
     end
     -- find gimbal sensor
-    local gimbal = peripheral.find("gimbal_sensor")
+    gimbal = peripheral.find("gimbal_sensor")
     if gimbal == nil then 
         return 1
     end
