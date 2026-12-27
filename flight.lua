@@ -26,12 +26,12 @@ init()
 while true do
     -- read data ( recieve message )
     id, data = rednet.receive(proto, 1)
-    local posx, posy, posz = data[1], data[2], data[3]
-    local angx, angy = data[4], data[5]
-    -- posx, posy, posz, angx, angy
+        -- posx, posy, posz, angx, angy
     if not data then 
         error("error to communicate with slave", 0)
     end
+    local posx, posy, posz = data[1], data[2], data[3]
+    local angx, angy = data[4], data[5]
     -- display it to monitor 
     monitor.clear()
     monitor.setCursorPos(1,1)

@@ -30,7 +30,8 @@ while true do
     -- get location 
     posx, posy, posz = gps.locate()
     -- get angles 
-    angx, angy = gimbal.getAngles() 
+    angles = gimbal.getAngles() 
+    angx, angy = angles[1], angles[2]
     -- combine in struct 
     data = {
         posx,
