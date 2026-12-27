@@ -1,7 +1,7 @@
-local ID_master = 0
+local ID_master 
 local proto = "gimbal_protocol"
-local gimbal = 0
-local data = 0
+local gimbal 
+local data 
 
 local function init()
     -- open the modem
