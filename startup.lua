@@ -5,7 +5,7 @@ fs.delete("flight.lua")
 print('Loading flight...')
 local url = "https://raw.githubusercontent.com/Kiyo615/CCFlightControl/refs/heads/mainDev/flight.lua?t=" .. os.epoch("utc")
 shell.run("wget", url, "flight.lua")
-shell.run("flight.lua")
+shell.run("bg flight.lua")
 
 -- for gimbal
 print('Booting...')
