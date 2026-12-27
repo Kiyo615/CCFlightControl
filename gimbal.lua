@@ -41,7 +41,7 @@ while true do
     -- send data 
     rednet.send(ID_master, data, proto)
     -- repeat
-    print("sent: " .. textutils.serialize(data, { compact = true }))
+    print(("pos: %.0f %.0f %.0f  ang: %.1f %.1f"):format(posx, posy, posz, angx, angy))
 end
 
 return 1
