@@ -5,7 +5,7 @@ local data = 0
 
 local function init()
     -- open the modem
-    periferal.find("modem", rednet.open)
+    peripheral.find("modem", rednet.open)
     if rednet.isOpen() ~= true then
         return 1
     end
