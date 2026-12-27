@@ -41,6 +41,7 @@ while true do
     -- send data 
     rednet.send(ID_master, data, proto)
     -- repeat
+    print("sent:", data)
 end
 
 return 1
