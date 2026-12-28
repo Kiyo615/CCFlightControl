@@ -54,5 +54,5 @@ while true do
     monitor.setCursorPos(1, 2)
     monitor.write(("ang: %.1f %.1f"):format(angx, angy))
     monitor.setCursorPos(1, 3)
-    monitor.write(("heading: %.\176"):format(heading))
+    monitor.write(("heading: %.f\176"):format(heading))
 end
