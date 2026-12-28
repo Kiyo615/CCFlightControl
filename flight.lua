@@ -41,7 +41,11 @@ while true do
     local dz = gim_posz - posz
     local vehicle = vector.new(dx, 0, dz)
     vehicle = vehicle:normalize()
-    heading = vehicle:dot(north)
+    local dot = north:dot(vehicle)
+    local cross = north:cross(vehicle)
+    local det = -cross.y
+    local heading = math.atan2(det,dot)
+    heading = (math.deg(heading) + 360) % 360
     
     -- display it to monitor 
     monitor.clear()
@@ -50,5 +54,5 @@ while true do
     monitor.setCursorPos(1, 2)
     monitor.write(("ang: %.1f %.1f"):format(angx, angy))
     monitor.setCursorPos(1, 3)
-    monitor.write(("heading: %.1f"):format(heading))
+    monitor.write(("heading: %.0f°"):format(heading))
 end
