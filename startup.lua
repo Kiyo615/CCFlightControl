@@ -1,17 +1,24 @@
--- for flight control
-print('Booting...')
-print('Deleting previously stored file...')
-fs.delete("flight.lua")
-print('Loading flight...')
-local url = "https://raw.githubusercontent.com/Kiyo615/CCFlightControl/refs/heads/mainDev/flight.lua?t=" .. os.epoch("utc")
-shell.run("wget", url, "flight.lua")
-shell.run("bg flight.lua")
+local base = "http://192.168.68.50:8000/"
 
--- for gimbal
-print('Booting...')
-print('Deleting previously stored file...')
-fs.delete("gimbal.lua")
-print('Loading gimbal...')
-local url = "https://raw.githubusercontent.com/Kiyo615/CCFlightControl/refs/heads/mainDev/gimbal.lua?t=" .. os.epoch("utc")
-shell.run("wget", url, "gimbal.lua")
-shell.run("gimbal.lua")
+local label = os.getComputerLabel()
+if not label then
+    error("No label set. Run: label set flight", 0)
+end
+
+local name = label .. ".lua"
+print("Loading " .. name)
+
+local res, err = http.get(base .. name)
+if res then
+    local code = res.readAll()
+    res.close()
+    local file = fs.open(name, "w")
+    file.write(code)
+    file.close()
+    print("Updated " .. name)
+else
+    print("Download failed: " .. tostring(err))
+    print("Using saved copy")
+end
+
+shell.run(name)
